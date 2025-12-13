@@ -1,77 +1,66 @@
-let scoreStr = localStorage.getItem("score");
-let score;
-resetScore(scoreStr);
-function resetScore(scoreStr) {
-  score = scoreStr
-    ? JSON.parse(scoreStr)
-    : {
-        win: 0,
-        lost: 0,
-        tie: 0,
-      };
-  score.displayScore = function () {
-    return `score: win:${score.win}, lost:${score.lost}, tie:${score.tie}`;
-  };
-  showResult();
-}
+let score = JSON.parse(localStorage.getItem("score")) || {
+  win: 0,
+  lost: 0,
+  tie: 0,
+};
+
+updateScore();
+
+document.querySelectorAll(".choice-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    const userMove = button.dataset.choice;
+    const computerMove = generateComputerChoice();
+    const result = getResult(userMove, computerMove);
+    showResult(userMove, computerMove, result);
+  });
+});
+
 function generateComputerChoice() {
-  //This will generate random number between 0 and 3
-  let randomNumber = Math.random() * 3;
-  if (randomNumber > 0 && randomNumber <= 1) {
-    return "Bat";
-  } else if (randomNumber > 1 && randomNumber <= 2) {
-    return "Ball";
+  const choices = ["Bat", "Ball", "Stump"];
+  return choices[Math.floor(Math.random() * choices.length)];
+}
+
+function getResult(user, computer) {
+  if (user === computer) {
+    score.tie++;
+    return "It's a Tie 🤝";
+  }
+
+  if (
+    (user === "Bat" && computer === "Ball") ||
+    (user === "Ball" && computer === "Stump") ||
+    (user === "Stump" && computer === "Bat")
+  ) {
+    score.win++;
+    return "You Win 🎉";
   } else {
-    return "Stump";
+    score.lost++;
+    return "Computer Wins 🤖";
   }
 }
-function getResult(userMove, computerMove) {
-  if (userMove === "Bat") {
-    if (computerMove === "Ball") {
-      score.win++;
-      return "User won.";
-    } else if (computerMove === "Bat") {
-      score.tie++;
-      return `It's a tie`;
-    } else if (computerMove === "Stump") {
-      score.lost++;
-      return "Computer has won";
-    }
-  } else if (userMove === "Ball") {
-    if (computerMove === "Ball") {
-      score.tie++;
-      return `It's a tie`;
-    } else if (computerMove === "Bat") {
-      score.lost++;
-      return "Computer has won";
-    } else if (computerMove === "Stump") {
-      score.win++;
-      return "User won.";
-    }
-  } else {
-    if (computerMove === "Ball") {
-      score.lost++;
-      return "Computer has won";
-    } else if (computerMove === "Bat") {
-      score.win++;
-      return "User won.";
-    } else if (computerMove === "Stump") {
-      score.tie++;
-      return `It's a tie`;
-    }
-  }
-}
-function showResult(userMove, computerMove, result) {
+
+function showResult(user, computer, result) {
   localStorage.setItem("score", JSON.stringify(score));
 
-  document.querySelector("#user-move").innerText = userMove
-    ? `You have chosen ${userMove}`
-    : "";
+  document.getElementById("user-move").innerText = `You chose: ${user}`;
+  document.getElementById("computer-move").innerText = `Computer chose: ${computer}`;
+  document.getElementById("result").innerText = result;
 
-  document.querySelector("#computer-move").innerText = computerMove
-    ? `Computer choice is ${computerMove}`
-    : "";
+  updateScore();
+}
 
-  document.querySelector("#result").innerText = result || "";
-  document.querySelector("#score").innerText = score.displayScore();
+function updateScore() {
+  document.getElementById(
+    "score"
+  ).innerText = `Wins: ${score.win} | Losses: ${score.lost} | Ties: ${score.tie}`;
+}
+
+function resetGame() {
+  score = { win: 0, lost: 0, tie: 0 };
+  localStorage.removeItem("score");
+  updateScore();
+
+  document.getElementById("user-move").innerText = "";
+  document.getElementById("computer-move").innerText = "";
+  document.getElementById("result").innerText = "Game Reset 🔄";
 }
