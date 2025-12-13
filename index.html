@@ -1,55 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>Cricket Game</title>
-    <link rel="stylesheet" href="index.css" />
-  </head>
-  <body>
-    <h1>Bat Ball Stump Game</h1>
-    <button
-      class="choice-button"
-      onclick="
-  let computerChoice = generateComputerChoice();
-  let resultMsg = getResult('Bat', computerChoice);
-  showResult('Bat', computerChoice, resultMsg);
-  "
-    >
-      <img src="bat.png" alt="bat image" class="choice-image" />
-    </button>
-    <button
-      class="choice-button"
-      onclick="
-    computerChoice = generateComputerChoice();
-    resultMsg = getResult('Ball', computerChoice);
-    showResult('Ball', computerChoice, resultMsg);
-  "
-    >
-      <img src="ball.png" alt="ball image" class="choice-image" />
-    </button>
-    <button
-      class="choice-button"
-      onclick="
-    computerChoice = generateComputerChoice();
-    resultMsg = getResult('Stump', computerChoice);
-    showResult('Stump', computerChoice, resultMsg);
-  "
-    >
-      <img src="stump.png" alt="stump image" class="choice-image" />
-    </button>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bat Ball Stump Game</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
 
-    <h3 id="user-move"></h3>
-    <h3 id="computer-move"></h3>
-    <h3 id="result"></h3>
-    <h3 id="score"></h3>
+<body>
+  <div class="game-container">
+    <h1>🏏 Bat Ball Stump</h1>
+    <p class="subtitle">Choose your move</p>
 
-    <button
-      onclick="localStorage.clear()
-      resetScore();
-    "
-    >
-      Reset
-    </button>
+    <div class="choices">
+      <button class="choice-button" data-choice="Bat">
+        <img src="bat.png" alt="Bat" />
+        <span>Bat</span>
+      </button>
 
-    <script src="index.js"></script>
-  </body>
+      <button class="choice-button" data-choice="Ball">
+        <img src="ball.png" alt="Ball" />
+        <span>Ball</span>
+      </button>
+
+      <button class="choice-button" data-choice="Stump">
+        <img src="stump.png" alt="Stump" />
+        <span>Stump</span>
+      </button>
+    </div>
+
+    <div class="result-box">
+      <p id="user-move"></p>
+      <p id="computer-move"></p>
+      <h2 id="result"></h2>
+      <p id="score"></p>
+    </div>
+
+    <button class="reset-btn" onclick="resetGame()">Reset Game</button>
+  </div>
+
+  <script src="index.js"></script>
+</body>
 </html>
